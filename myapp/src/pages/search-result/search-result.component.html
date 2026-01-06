@@ -1,0 +1,95 @@
+<div class="max-w-6xl mx-auto p-4 space-y-4 bg-[#F0F2F5] min-h-screen font-sans">
+  
+  <div class="bg-white p-4 shadow-sm border-b border-gray-200 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-20 rounded-lg">
+    <div class="flex items-center gap-2">
+      <span class="text-sm font-bold text-gray-600">SORT BY:</span>
+      <div class="flex gap-4">
+        <button class="text-xs font-semibold text-red-600 border-b-2 border-red-600 pb-1">Price</button>
+        <button class="text-xs font-semibold text-gray-500 hover:text-red-600 transition-colors pb-1">Seats</button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <label class="text-sm font-bold text-gray-600">Max Price:</label>
+      <div class="relative">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-bold">₹</span>
+        <input type="text" [(ngModel)]="serchPrice" 
+               class="pl-7 pr-4 py-2 bg-gray-50 border border-gray-200 rounded text-sm focus:outline-none focus:border-red-500 w-32 font-bold"
+               placeholder="Price">
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-3">
+    @for(item of ShorybyPrice; track $index) {
+      <div class="bg-white border border-gray-200 hover:shadow-md transition-shadow duration-300 rounded-sm overflow-hidden group">
+        
+        <div class="flex flex-col md:flex-row p-5 gap-6 items-center">
+          
+          <div class="w-full md:w-1/4">
+            <h3 class="text-lg font-bold text-gray-800 group-hover:text-red-600 transition-colors uppercase leading-tight">{{item.busName}}</h3>
+            <p class="text-xs text-gray-500 mt-1 uppercase tracking-tighter">{{item.vendorName}}</p>
+            <p class="text-[10px] text-gray-400 mt-2">Vehicle: {{item.busVehicleNo}}</p>
+          </div>
+
+          <div class="flex-grow flex items-center justify-between px-4 w-full md:w-auto">
+            
+            <div class="text-left">
+              <div class="text-xl font-bold text-gray-900 leading-none">
+                {{ item.departureTime | date: 'hh:mm a' }}
+              </div>
+              <p class="text-xs font-semibold text-gray-500 mt-2 uppercase tracking-wide">{{item.fromLocationName}}</p>
+              <p class="text-[10px] text-gray-400 mt-1">{{item.scheduleDate | date:'dd MMM'}}</p>
+            </div>
+
+            <div class="flex-grow flex flex-col items-center px-4 max-w-[120px]">
+              <div class="text-[10px] text-gray-400 font-medium mb-1 italic">Non-Stop</div>
+              <div class="w-full h-[2px] bg-gray-100 relative">
+                 <div class="absolute -top-1 left-0 w-2 h-2 rounded-full border border-gray-300 bg-white"></div>
+                 <div class="absolute -top-1 right-0 w-2 h-2 rounded-full bg-gray-300"></div>
+              </div>
+            </div>
+
+            <div class="text-right">
+              <div class="text-xl font-bold text-gray-900 leading-none">
+                {{ item.arrivalTime | date: 'hh:mm a' }}
+              </div>
+              <p class="text-xs font-semibold text-gray-500 mt-2 uppercase tracking-wide">{{item.toLocationName}}</p>
+            </div>
+
+          </div>
+
+          <div class="hidden lg:flex flex-col items-center gap-2 px-6 border-l border-gray-100">
+             <div class="bg-green-600 text-white text-xs font-bold px-2 py-0.5 rounded flex items-center gap-1">
+                <span>★ 4.2</span>
+             </div>
+             <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">ID #{{item.scheduleId}}</span>
+          </div>
+
+          <div class="w-full md:w-1/5 flex flex-col items-center md:items-end justify-center border-t md:border-t-0 md:border-l border-gray-100 pt-4 md:pt-0 pl-0 md:pl-6">
+            <div class="mb-3">
+              <span class="text-xs text-gray-400 font-medium block text-right">Starting from</span>
+              <div class="text-2xl font-black text-gray-900">
+                <span class="text-sm font-bold">INR</span> {{item.price}}
+              </div>
+            </div>
+            
+            <p class="text-[10px] font-bold text-red-600 mb-2 uppercase">{{item.availableSeats}} Seats Left</p>
+            
+            <a [routerLink]="'/book-ticket/'+ item.scheduleId" 
+               class="w-full bg-[#D84E55] hover:bg-[#B73E44] text-white py-2.5 rounded shadow-sm font-bold text-xs uppercase tracking-wide text-center transition-all">
+              View Seats
+            </a>
+          </div>
+
+        </div>
+
+        <div class="bg-gray-50 px-5 py-2 flex gap-6 text-[11px] text-gray-500 font-medium border-t border-gray-100">
+           <span class="flex items-center gap-1 hover:text-red-600 cursor-pointer">Amenities</span>
+           <span class="flex items-center gap-1 hover:text-red-600 cursor-pointer">Boarding & Dropping</span>
+           <span class="flex items-center gap-1 hover:text-red-600 cursor-pointer">Cancellation Policy</span>
+        </div>
+      </div>
+    }
+  </div>
+</div>
